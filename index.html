@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tiket Generator za fudbalske mečeve koristeći MerkurXTip API. Brzo generisanje Sigurica, Realnih i Neverica tiketa.">
+    <title>Tiket Generator - MerkurXTip</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="app-container centered-layout">
+        <!-- Centered Main Card -->
+        <main class="ticket-card-container">
+            <!-- Header Section inside the container card -->
+            <header class="app-header">
+                <div class="brand">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M6 12L10 16L18 8"></path>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>TIKET <span class="highlight">GENERATOR</span></h1>
+                        <p class="subtitle">Fudbal MerkurXTip Ponuda</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="status-indicator">
+                        <span class="pulse-dot green" id="api-status-dot"></span>
+                        <span id="api-status-text">Učitavanje...</span>
+                    </div>
+                    <button id="refresh-btn" class="btn btn-icon" title="Osveži podatke" aria-label="Osveži podatke">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Ticket Generator Main Panel -->
+            <section class="ticket-panel">
+                <div class="panel-header flex-column align-stretch gap-8">
+                    <div class="ticket-type-tabs" role="tablist">
+                        <button class="tab-btn active" data-type="sigurica" role="tab" aria-selected="true">Sigurica</button>
+                        <button class="tab-btn" data-type="realno" role="tab" aria-selected="false">Realno</button>
+                        <button class="tab-btn" data-type="neverica" role="tab" aria-selected="false">Neverica</button>
+                    </div>
+                </div>
+                
+                <div class="panel-content">
+                    <!-- Loading skeleton -->
+                    <div id="loading-container" class="loading-container">
+                        <div class="spinner"></div>
+                        <p>Preuzimanje fudbalskih mečeva sa MerkurXTip-a...</p>
+                    </div>
+
+                    <!-- Error container -->
+                    <div id="error-container" class="error-container" style="display: none;">
+                        <div class="error-icon">
+                            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                        </div>
+                        <h3>Greška pri učitavanju</h3>
+                        <p id="error-message">Nije moguće povezati se sa MerkurXTip API-jem.</p>
+                        <button id="retry-btn" class="btn btn-primary btn-sm" style="margin-top: 8px;">Pokušaj ponovo</button>
+                    </div>
+
+                    <!-- Generator Content -->
+                    <div id="generator-content" style="display: none;">
+                        <div class="generator-controls">
+                            <button id="generate-ticket-btn" class="btn btn-primary btn-block">
+                                <span class="btn-text">GENERIŠI TIKET</span>
+                                <span class="btn-loader" style="display: none;"><span class="mini-spinner"></span></span>
+                            </button>
+                        </div>
+
+                        <!-- Selected Ticket list -->
+                        <div class="ticket-slip" id="ticket-slip-container">
+                            <div class="empty-ticket-state" id="empty-ticket-state">
+                                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <p>Izaberite tip tiketa iznad i kliknite na dugme "Generiši".</p>
+                            </div>
+                            <div class="ticket-items" id="ticket-items" style="display: none;">
+                                <!-- Generated match rows will go here -->
+                            </div>
+                        </div>
+
+                        <!-- Calculator & Summary -->
+                        <div class="ticket-summary-panel" id="ticket-summary-panel" style="display: none;">
+                            <div class="calc-row">
+                                <div class="calc-col">
+                                    <label for="stake-input">Uplata (RSD):</label>
+                                    <input type="number" id="stake-input" value="100" min="20" step="10">
+                                </div>
+                                <div class="calc-col text-right">
+                                    <span class="summary-label">Mogući Dobitak:</span>
+                                    <span class="win-value" id="potential-win-value">0.00 RSD</span>
+                                </div>
+                            </div>
+
+                            <div class="summary-details">
+                                <div class="summary-detail-row">
+                                    <span>Ukupno parova:</span>
+                                    <span class="detail-val" id="ticket-pairs-count">0</span>
+                                </div>
+                                <div class="summary-detail-row">
+                                    <span>Ukupna kvota:</span>
+                                    <span class="detail-val highlight" id="ticket-total-odds">1.00</span>
+                                </div>
+                            </div>
+
+                            <div class="ticket-actions">
+                                <button id="copy-ticket-btn" class="btn btn-outline btn-block">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    Kopiraj tiket
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- App Logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
