@@ -14,21 +14,6 @@ const state = {
 // API Endpoint
 const API_URL = 'https://www.merkurxtip.rs/restapi/offer/sr/sport/S/mob?annex=0&desktopVersion=2.44.3.18&locale=sr';
 
-// Mappings for bet outcomes to human readable names
-const TIPOVI_MAP = {
-    '1': { code: '1', name: '1', label: 'Pobeda domaćina' },
-    '2': { code: '2', name: 'X', label: 'Nerešeno' },
-    '3': { code: '3', name: '2', label: 'Pobeda gosta' },
-    '24': { code: '24', name: '3+', label: 'Tri ili više golova' },
-    '272': { code: '272', name: 'GG', label: 'Oba tima daju gol' },
-    '287': { code: '287', name: '1&3+', label: 'Domaćin i 3+' },
-    '288': { code: '288', name: '2&3+', label: 'Gost i 3+' },
-    '289': { code: '289', name: '1-1&3+', label: 'Poluvreme/Kraj Domaćin i 3+' },
-    '290': { code: '290', name: '2-2&3+', label: 'Poluvreme/Kraj Gost i 3+' },
-    '419': { code: '419', name: '1&D2+', label: 'Domaćin i Domaćin 2+' },
-    '420': { code: '420', name: '2&G2+', label: 'Gost i Gost 2+' }
-};
-
 // Profiles configuration for ticket generator
 const TICKET_PROFILES = {
     sigurica: {

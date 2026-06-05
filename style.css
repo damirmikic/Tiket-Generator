@@ -562,6 +562,18 @@ body {
     border-radius: var(--radius-md);
 }
 
+#error-container,
+#generator-content,
+#ticket-items,
+#ticket-summary-panel,
+.btn-loader {
+    display: none;
+}
+
+#retry-btn {
+    margin-top: 8px;
+}
+
 .error-icon {
     color: hsl(0, 80%, 60%);
     background: rgba(255, 50, 50, 0.1);
@@ -936,7 +948,6 @@ body {
 
 /* Loader in button */
 .btn-loader {
-    display: inline-flex;
     margin-left: 8px;
 }
 

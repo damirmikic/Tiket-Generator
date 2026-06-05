@@ -64,7 +64,7 @@
                     </div>
 
                     <!-- Error container -->
-                    <div id="error-container" class="error-container" style="display: none;">
+                    <div id="error-container" class="error-container">
                         <div class="error-icon">
                             <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2">
                                 <circle cx="12" cy="12" r="10"></circle>
@@ -74,15 +74,15 @@
                         </div>
                         <h3>Greška pri učitavanju</h3>
                         <p id="error-message">Nije moguće povezati se sa MerkurXTip API-jem.</p>
-                        <button id="retry-btn" class="btn btn-primary btn-sm" style="margin-top: 8px;">Pokušaj ponovo</button>
+                        <button id="retry-btn" class="btn btn-primary btn-sm">Pokušaj ponovo</button>
                     </div>
 
                     <!-- Generator Content -->
-                    <div id="generator-content" style="display: none;">
+                    <div id="generator-content">
                         <div class="generator-controls">
                             <button id="generate-ticket-btn" class="btn btn-primary btn-block">
                                 <span class="btn-text">GENERIŠI TIKET</span>
-                                <span class="btn-loader" style="display: none;"><span class="mini-spinner"></span></span>
+                                <span class="btn-loader"><span class="mini-spinner"></span></span>
                             </button>
                         </div>
 
@@ -98,13 +98,13 @@
                                 </svg>
                                 <p>Izaberite tip tiketa iznad i kliknite na dugme "Generiši".</p>
                             </div>
-                            <div class="ticket-items" id="ticket-items" style="display: none;">
+                            <div class="ticket-items" id="ticket-items">
                                 <!-- Generated match rows will go here -->
                             </div>
                         </div>
 
                         <!-- Calculator & Summary -->
-                        <div class="ticket-summary-panel" id="ticket-summary-panel" style="display: none;">
+                        <div class="ticket-summary-panel" id="ticket-summary-panel">
                             <div class="calc-row">
                                 <div class="calc-col">
                                     <label for="stake-input">Uplata (RSD):</label>
@@ -143,7 +143,8 @@
         </main>
     </div>
 
-    <!-- App Logic script -->
+    <!-- App Logic scripts -->
+    <script src="tipovi-map.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
